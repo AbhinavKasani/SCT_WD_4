@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula To-Do // Quantum Task Planner</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for futuristic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background elements for depth -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        <!-- Main Header & Dashboard Stats -->
+        <header class="app-header glass-panel">
+            <div class="header-main">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-cube logo-cube"></i>
+                    </div>
+                    <div>
+                        <h1 class="logo-text">NEBULA<span>//TODO</span></h1>
+                        <p class="subtitle">Quantum Task Orchestrator</p>
+                    </div>
+                </div>
+                
+                <!-- Circular Progress Section -->
+                <div class="progress-container">
+                    <div class="progress-ring-box">
+                        <svg class="progress-ring" width="80" height="80">
+                            <circle class="progress-ring-circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="transparent" r="32" cx="40" cy="40"/>
+                            <circle id="progress-circle" class="progress-ring-circle" stroke="url(#progress-gradient)" stroke-width="6" stroke-linecap="round" fill="transparent" r="32" cx="40" cy="40" stroke-dasharray="201.06" stroke-dashoffset="201.06"/>
+                            <defs>
+                                <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00f2fe" />
+                                    <stop offset="100%" stop-color="#4facfe" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div id="progress-percentage" class="progress-value">0%</div>
+                    </div>
+                    <div class="progress-text-info">
+                        <span class="progress-label">Task Efficiency</span>
+                        <span id="progress-status" class="progress-sublabel">System Idle</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-card" id="stat-all-container">
+                    <span class="stat-num" id="stat-total">0</span>
+                    <span class="stat-label"><i class="fa-solid fa-layer-group"></i> Total Tasks</span>
+                </div>
+                <div class="stat-card" id="stat-pending-container">
+                    <span class="stat-num text-cyan" id="stat-pending">0</span>
+                    <span class="stat-label"><i class="fa-solid fa-circle-notch fa-spin-slow"></i> Pending</span>
+                </div>
+                <div class="stat-card" id="stat-completed-container">
+                    <span class="stat-num text-emerald" id="stat-completed">0</span>
+                    <span class="stat-label"><i class="fa-solid fa-circle-check"></i> Completed</span>
+                </div>
+                <div class="stat-card" id="stat-today-container">
+                    <span class="stat-num text-rose" id="stat-today">0</span>
+                    <span class="stat-label"><i class="fa-solid fa-calendar-day"></i> Due Today</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="workspace-grid">
+            <!-- Left Side: Task Creation & Controls -->
+            <section class="control-panel glass-panel">
+                <h2 class="section-title"><i class="fa-solid fa-square-plus"></i> Initialize Task</h2>
+                
+                <form id="add-task-form" autocomplete="off">
+                    <div class="input-group">
+                        <label for="task-input">Task Title</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-pen-nib input-icon"></i>
+                            <input type="text" id="task-input" placeholder="What needs to be engineered?" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="task-date">Due Date</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-calendar input-icon"></i>
+                                <input type="date" id="task-date">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="task-time">Due Time</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-clock input-icon"></i>
+                                <input type="time" id="task-time">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Priority Level</label>
+                        <div class="priority-selector">
+                            <input type="radio" name="priority" id="prio-low" value="low">
+                            <label for="prio-low" class="priority-btn prio-low-btn">
+                                <i class="fa-solid fa-angle-down"></i> Low
+                            </label>
+
+                            <input type="radio" name="priority" id="prio-medium" value="medium" checked>
+                            <label for="prio-medium" class="priority-btn prio-medium-btn">
+                                <i class="fa-solid fa-minus"></i> Medium
+                            </label>
+
+                            <input type="radio" name="priority" id="prio-high" value="high">
+                            <label for="prio-high" class="priority-btn prio-high-btn">
+                                <i class="fa-solid fa-angle-up"></i> High
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Deploy Task</span>
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </button>
+                </form>
+
+                <!-- Search & Filters Segment -->
+                <div class="filter-segment">
+                    <h3 class="subsection-title">Filter & Search</h3>
+                    
+                    <div class="input-wrapper search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                        <input type="text" id="search-input" placeholder="Search tasks by title...">
+                    </div>
+
+                    <div class="filters-row">
+                        <button class="filter-btn active" data-filter="all">
+                            <span>All</span>
+                            <span class="badge" id="badge-all">0</span>
+                        </button>
+                        <button class="filter-btn" data-filter="pending">
+                            <span>Pending</span>
+                            <span class="badge" id="badge-pending">0</span>
+                        </button>
+                        <button class="filter-btn" data-filter="completed">
+                            <span>Completed</span>
+                            <span class="badge" id="badge-completed">0</span>
+                        </button>
+                    </div>
+
+                    <div class="sorting-wrapper">
+                        <label for="sort-select"><i class="fa-solid fa-arrow-down-wide-short"></i> Sort by:</label>
+                        <select id="sort-select">
+                            <option value="date-asc">Due Date (Earliest First)</option>
+                            <option value="date-desc">Due Date (Latest First)</option>
+                            <option value="priority-desc">Priority (High to Low)</option>
+                            <option value="priority-asc">Priority (Low to High)</option>
+                            <option value="created-desc">Date Created (Newest First)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Task Lists Display -->
+            <section class="lists-panel">
+                <!-- Pending Tasks Header -->
+                <div class="list-container-header">
+                    <h2 class="section-title"><i class="fa-solid fa-spinner-third fa-spin-slow text-cyan"></i> Active Pipeline</h2>
+                    <span class="list-count-badge" id="pending-list-count">0 tasks</span>
+                </div>
+                
+                <!-- Pending Tasks List -->
+                <div id="pending-tasks-list" class="task-list-wrapper">
+                    <!-- Tasks will be injected dynamically -->
+                </div>
+
+                <!-- Completed Tasks Header -->
+                <div class="list-container-header spacing-top">
+                    <h2 class="section-title"><i class="fa-solid fa-circle-check text-emerald"></i> Completed Archive</h2>
+                    <span class="list-count-badge" id="completed-list-count">0 tasks</span>
+                </div>
+
+                <!-- Completed Tasks List -->
+                <div id="completed-tasks-list" class="task-list-wrapper">
+                    <!-- Completed tasks will be injected dynamically -->
+                </div>
+
+                <!-- Empty State Block -->
+                <div id="empty-state" class="empty-state-box glass-panel hidden">
+                    <div class="empty-icon-glow">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                    </div>
+                    <h3>No Coordinates In Range</h3>
+                    <p>Add new tasks to your docket or adjust your filter matrices to populate this sector.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Task Modal Overlay -->
+    <div id="edit-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel animate-modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-pen-to-square"></i> Re-engineer Task</h3>
+                <button id="close-modal-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="edit-task-form" autocomplete="off">
+                <input type="hidden" id="edit-task-id">
+                
+                <div class="input-group">
+                    <label for="edit-task-input">Task Title</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-pen-nib input-icon"></i>
+                        <input type="text" id="edit-task-input" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="edit-task-date">Due Date</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-calendar input-icon"></i>
+                            <input type="date" id="edit-task-date">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-task-time">Due Time</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-clock input-icon"></i>
+                            <input type="time" id="edit-task-time">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Priority Level</label>
+                    <div class="priority-selector">
+                        <input type="radio" name="edit-priority" id="edit-prio-low" value="low">
+                        <label for="edit-prio-low" class="priority-btn prio-low-btn">
+                            <i class="fa-solid fa-angle-down"></i> Low
+                        </label>
+
+                        <input type="radio" name="edit-priority" id="edit-prio-medium" value="medium">
+                        <label for="edit-prio-medium" class="priority-btn prio-medium-btn">
+                            <i class="fa-solid fa-minus"></i> Medium
+                        </label>
+
+                        <input type="radio" name="edit-priority" id="edit-prio-high" value="high">
+                        <label for="edit-prio-high" class="priority-btn prio-high-btn">
+                            <i class="fa-solid fa-angle-up"></i> High
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancel-edit-btn" class="modal-btn secondary-btn">Abort</button>
+                    <button type="submit" class="modal-btn primary-btn">Apply Revisions</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script link -->
+    <script src="script.js"></script>
+</body>
+</html>
